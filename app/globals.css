@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 cursor-pointer inline-flex items-center justify-center;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 text-white shadow-lg hover:shadow-xl hover:-translate-y-1 hover:bg-primary-700;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-white border-2 border-white hover:bg-white hover:text-gray-800 hover:-translate-y-1;
+  }
+  
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold mb-5 text-gray-800;
+  }
+  
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-600 max-w-2xl mx-auto;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl p-8 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl border border-primary-100;
+  }
+  
+  .gradient-text {
+    @apply text-primary-500;
+  }
+  
+  .floating-card {
+    @apply absolute bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6 text-center text-white shadow-2xl animate-float;
+  }
+  
+  .nav-link {
+    @apply text-gray-700 font-medium transition-all duration-300 relative hover:text-primary-500;
+  }
+  
+  .nav-link::after {
+    @apply content-[''] absolute bottom-[-5px] left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-secondary-500 transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  .nav-link.active {
+    @apply text-primary-500;
+  }
+  
+  .nav-link.active::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .backdrop-blur-strong {
+    backdrop-filter: blur(20px);
+  }
+  
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+  
+  .animate-on-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #00BFFF, #FF4500);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #0099cc, #cc3700);
+}
+
+/* Loading animation */
+.loading {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.loading.loaded {
+  opacity: 1;
+}
