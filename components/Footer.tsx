@@ -96,7 +96,16 @@ const Footer = () => {
         <div className="border-t border-gray-700 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm">
-              © {currentYear} Planet X Global Solutions Pvt Ltd. All rights reserved.
+              © {currentYear}{' '}
+              <a
+                href="https://vertechie.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary-400 transition-colors duration-200"
+              >
+                https://vertechie.com/
+              </a>
+              . All rights reserved.
             </p>
             <div className="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6">
               {/* Social Media Links */}
